@@ -1,0 +1,39 @@
+# Placeholder format. {cls} is the entity class, {n} a stable per-class index.
+# Default uses mathematical white brackets for low collision with code/prose.
+placeholder_format: "\u27e6{cls}_{n}\u27e7"
+
+policy:
+  secret_default: block      # live credentials never leave the host
+  entity_default: surrogate  # emails/IPs/hosts/users -> realistic same-shape fakes
+  custom_default: surrogate  # denylist terms -> reversible realistic codename
+  mask_string: "[REDACTED]"
+  overrides:
+    # PRIVATE_KEY: block   (inherited from secret_default)
+    # EMAIL: tokenize      (use ⟦EMAIL_1⟧ placeholders instead of fake emails)
+    # IP: tokenize         (placeholder instead of a documentation-range IP)
+    # CUSTOM: mask         (use a fixed [REDACTED] instead of a surrogate)
+
+# Custom denylist: terms that must NEVER be sent in clear. Each occurrence is
+# replaced by a stable, reversible surrogate codename (the model sees the
+# codename; the real term is restored in the response) and recorded in the
+# per-session mask table (MaskID | original | surrogate), viewable at
+# GET /privacy/mask-table on localhost.
+custom_terms:
+  file: denylist.txt         # one term per line; blank lines and # comments ignored
+  # surrogate_pool: []       # optional override of the built-in codename pool
+
+entities:
+  match_email: true
+  # DNS suffixes treated as internal. Replace with your real zones.
+  internal_domains:
+    - corp.example
+    - ad.example.local
+  # Hostname naming conventions (regex). Tune to your estate.
+  hostname_patterns:
+    - "\\b(?:DC|SRV|WKS|MDE|SOC)[0-9]{2,4}\\b"
+  # NetBIOS short-domain names for DOMAIN\\user detection.
+  netbios_domains:
+    - CORP
+    - ADEXAMPLE
+  # Explicit literal usernames to always tokenize.
+  usernames: []

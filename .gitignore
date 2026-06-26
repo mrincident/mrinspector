@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime logs — audit lines contain session metadata; never commit
+logs/
+
+# Local, environment-specific denylist — DO NOT COMMIT.
+# It holds the real terms you want masked. Copy the example instead:
+#   cp denylist.example.txt denylist.txt
+denylist.txt
+
+# Any other local denylist variants (e.g. a separate OSINT profile)
+denylist.*.txt
+!denylist.example.txt
+
+# Local config overrides
+config.local.yaml
+
+# Claude Code local state — records command history/permissions, may contain
+# real terms from your sessions. Never commit.
+.claude/
+
+# macOS / editor cruft
+.DS_Store
+.idea/
+.vscode/

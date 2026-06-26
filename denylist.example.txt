@@ -1,0 +1,35 @@
+# Example custom denylist for MrInspector.
+#
+# SETUP:  copy this file to denylist.txt and replace the placeholders below
+# with your real terms:
+#
+#     cp denylist.example.txt denylist.txt
+#
+# denylist.txt is gitignored, so your real terms are never committed.
+#
+# FORMAT: one term per line; blank lines and lines starting with '#' are
+# ignored. Matching is case-insensitive and whole-word (so "Acme" matches
+# Acme/acme/ACME but not "Acmecorp"). Multi-word terms are allowed. Each match
+# is replaced before forwarding by a stable, reversible surrogate codename and
+# recorded in the per-session mask table.
+#
+# All entries below are FICTITIOUS PLACEHOLDERS — replace them.
+
+# --- Company / brand names ---
+Acme Corp
+Globex
+Initech
+Umbrella Industries
+
+# --- Internal codenames ---
+Project Bluebird
+Project Falcon
+Project Atlas
+
+# --- Domains ---
+acme.example
+globex.example
+internal.acme.example
+
+# --- Abbreviations (note: short/common terms can over-match real prose) ---
+# ACME
