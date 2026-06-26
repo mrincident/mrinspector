@@ -132,3 +132,7 @@ your own tenant, or use a Zero Data Retention agreement.
   your environment, and pin dependency versions before any real rollout.
 * Verify your gateway and any future proxy components for per-chunk streaming
   support against the Claude Code version you run.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
